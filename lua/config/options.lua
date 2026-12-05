@@ -29,3 +29,42 @@ opt.undofile = true
 
 -- Don't show mode twice because lualine handles it.
 opt.showmode = false
+
+-- Filetype detection for Docker / Docker Compose
+vim.filetype.add({
+  filename = {
+    ["Dockerfile"] = "dockerfile",
+    ["docker-compose.yml"] = "yaml.docker-compose",
+    ["docker-compose.yaml"] = "yaml.docker-compose",
+    ["compose.yml"] = "yaml.docker-compose",
+    ["compose.yaml"] = "yaml.docker-compose",
+  },
+  pattern = {
+    ["Dockerfile%..*"] = "dockerfile",
+    [".*%.dockerfile"] = "dockerfile",
+    ["docker%-compose%..*%.ya?ml"] = "yaml.docker-compose",
+    ["compose%..*%.ya?ml"] = "yaml.docker-compose",
+  },
+})
+
+-- 2-space indentation for Web & YAML/Docker Compose
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = {
+    "html",
+    "css",
+    "scss",
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact",
+    "json",
+    "jsonc",
+    "yaml",
+    "yaml.docker-compose",
+  },
+  callback = function()
+    vim.opt_local.shiftwidth = 2
+    vim.opt_local.tabstop = 2
+    vim.opt_local.softtabstop = 2
+  end,
+})

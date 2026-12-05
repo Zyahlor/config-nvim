@@ -8,21 +8,40 @@ return {
         formatters_by_ft = {
           c = { "clang_format" },
           cpp = { "clang_format" },
-          python = { "black" },
+          python = { "ruff_organize_imports", "ruff_format" },
           javascript = { "prettier" },
+          javascriptreact = { "prettier" },
           typescript = { "prettier" },
+          typescriptreact = { "prettier" },
           html = { "prettier" },
           css = { "prettier" },
-          php = { "prettier" },
+          scss = { "prettier" },
+          json = { "prettier" },
+          jsonc = { "prettier" },
+          markdown = { "prettier" },
+          yaml = { "prettier" },
+          ["yaml.docker-compose"] = { "prettier" },
+          lua = { "stylua" },
+          sh = { "shfmt" },
+          bash = { "shfmt" },
           go = { "gofmt" },
         },
+        format_on_save = function(bufnr)
+          local ft = vim.bo[bufnr].filetype
+          if ft == "yaml.docker-compose" then
+            return {
+              timeout_ms = 1000,
+              lsp_format = "fallback",
+            }
+          end
+        end,
       })
 
       local format_func = function()
         conform.format({
-          lsp_fallback = true,
+          lsp_format = "fallback",
           async = false,
-          timeout_ms = 1000,
+          timeout_ms = 2000,
         })
       end
 

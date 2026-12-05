@@ -4,6 +4,8 @@ return {
     dependencies = {
       "williamboman/mason.nvim",
       "williamboman/mason-lspconfig.nvim",
+      "WhoIsSethDaniel/mason-tool-installer.nvim",
+      "saghen/blink.cmp",
     },
     config = function()
       require("mason").setup()
@@ -13,6 +15,42 @@ return {
       vim.diagnostic.config({
         float = {
           border = "rounded",
+        },
+      })
+
+      -- Gửi capabilities từ blink.cmp cho toàn bộ LSP (sửa lỗi gợi ý HTML/CSS/JS/PHP/Docker)
+      local ok_blink, blink = pcall(require, "blink.cmp")
+      if ok_blink then
+        vim.lsp.config("*", {
+          capabilities = blink.get_lsp_capabilities(),
+        })
+      end
+
+      -- Emmet cho HTML, CSS, JS/TS, PHP
+      vim.lsp.config("emmet_language_server", {
+        filetypes = {
+          "html",
+          "css",
+          "scss",
+          "less",
+          "javascript",
+          "javascriptreact",
+          "typescript",
+          "typescriptreact",
+          "php",
+        },
+      })
+
+      -- YAML & Docker Compose
+      vim.lsp.config("yamlls", {
+        filetypes = { "yaml", "yaml.docker-compose" },
+        settings = {
+          yaml = {
+            validate = true,
+            hover = true,
+            completion = true,
+            format = { enable = true },
+          },
         },
       })
 
@@ -49,7 +87,22 @@ return {
           "cssls",
           "ts_ls",
           "intelephense",
+          "emmet_language_server",
           "gopls",
+          "dockerls",
+          "docker_compose_language_service",
+          "yamlls",
+        },
+      })
+
+      require("mason-tool-installer").setup({
+        ensure_installed = {
+          "prettier",
+          "ruff",
+          "clang-format",
+          "stylua",
+          "shfmt",
+          "tree-sitter-cli",
         },
       })
     end,
