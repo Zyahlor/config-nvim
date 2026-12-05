@@ -20,8 +20,8 @@ return {
       completion = {
         list = {
           selection = {
-            -- Không tự chọn sẵn gợi ý đầu tiên để bấm Enter xuống dòng không bị chèn nhầm
-            preselect = false,
+            -- Tự chọn sẵn gợi ý đầu tiên để bấm Enter là nhận luôn, Tab/S-Tab để di chuyển lên xuống
+            preselect = true,
             auto_insert = false,
           },
         },
